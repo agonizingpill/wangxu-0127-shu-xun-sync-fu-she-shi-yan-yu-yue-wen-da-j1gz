@@ -1,5 +1,6 @@
 """CLI and HTTP command table for 束询 · 同步辐射实验预约问答."""
 from domain import beams, policies, teams, proposals, answers
+from domain import duty_inspection as duty
 
 ALL = ("viewer", "operator", "admin")
 TEAM = ("operator", "admin")
@@ -31,6 +32,51 @@ OPERATIONS = {
     'history-answer': (answers.history, TEAM),
     'withdraw-answer': (answers.withdraw, ADMIN),
     'list-answer': (answers.available, ALL),
+
+    # 值班抽查：两座站各 32 组、每组 8 版授权，每班两个不同有效组。
+    'seed-duty-roster': (duty.seed_command, TEAM),
+    'list-duty-roster': (duty.list_roster, ALL),
+    'duty-roster': (duty.list_roster, ALL),
+    'list-spot-check-roster': (duty.list_roster, ALL),
+    'duty-coverage': (duty.coverage_command, ALL),
+    'duty-coverage-report': (duty.coverage_command, ALL),
+    'coverage-duty-sampling': (duty.coverage_command, ALL),
+    'sample-duty-groups': (duty.sample_groups, ALL),
+    'draw-duty-groups': (duty.sample_groups, ALL),
+    'sample-inspection-groups': (duty.sample_groups, ALL),
+    'open-duty-inspection': (duty.open_shift, TEAM),
+    'open-inspection': (duty.open_shift, TEAM),
+    'create-duty-inspection': (duty.open_shift, TEAM),
+    'create-inspection': (duty.open_shift, TEAM),
+    'create-inspection-order': (duty.open_shift, TEAM),
+    'issue-duty-inspection': (duty.open_shift, TEAM),
+    'issue-inspection': (duty.open_shift, TEAM),
+    'issue-inspection-order': (duty.open_shift, TEAM),
+    'open-spot-check': (duty.open_shift, TEAM),
+    'create-spot-check-order': (duty.open_shift, TEAM),
+    'issue-spot-check-order': (duty.open_shift, TEAM),
+    'open-duty-shift': (duty.open_shift, TEAM),
+    'open-shift-order': (duty.open_shift, TEAM),
+    'issue-duty-shift-order': (duty.open_shift, TEAM),
+    'retry-duty-inspection': (duty.retry_shift, TEAM),
+    'retry-inspection': (duty.retry_shift, TEAM),
+    'retry-inspection-order': (duty.retry_shift, TEAM),
+    'reissue-duty-inspection': (duty.retry_shift, TEAM),
+    'retry-spot-check': (duty.retry_shift, TEAM),
+    'retry-duty-shift': (duty.retry_shift, TEAM),
+    'retry-shift': (duty.retry_shift, TEAM),
+    'inspect-duty-inspection': (duty.inspect_order, ALL),
+    'inspect-inspection': (duty.inspect_order, ALL),
+    'inspect-inspection-order': (duty.inspect_order, ALL),
+    'inspect-spot-check-order': (duty.inspect_order, ALL),
+    'inspect-duty-shift-order': (duty.inspect_order, ALL),
+    'inspect-shift': (duty.inspect_order, ALL),
+    'list-duty-inspections': (duty.list_orders, ALL),
+    'list-inspections': (duty.list_orders, ALL),
+    'list-inspection-orders': (duty.list_orders, ALL),
+    'list-spot-check-orders': (duty.list_orders, ALL),
+    'list-duty-shift-orders': (duty.list_orders, ALL),
+    'list-shift-orders': (duty.list_orders, ALL),
 }
 
 # Reads and policy-sensitive outcomes observe the newest upstream versions.
@@ -59,6 +105,27 @@ NO_REPLAY = frozenset({
     'history-answer',
     'withdraw-answer',
     'list-answer',
+    'list-duty-roster',
+    'duty-roster',
+    'list-spot-check-roster',
+    'duty-coverage',
+    'duty-coverage-report',
+    'coverage-duty-sampling',
+    'sample-duty-groups',
+    'draw-duty-groups',
+    'sample-inspection-groups',
+    'inspect-duty-inspection',
+    'inspect-inspection',
+    'inspect-inspection-order',
+    'inspect-spot-check-order',
+    'inspect-duty-shift-order',
+    'inspect-shift',
+    'list-duty-inspections',
+    'list-inspections',
+    'list-inspection-orders',
+    'list-spot-check-orders',
+    'list-duty-shift-orders',
+    'list-shift-orders',
 })
 
 

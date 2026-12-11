@@ -1,0 +1,136 @@
+{
+  "all_exempt": true,
+  "document_markdown": "# 课题组授权上门核对抽查单\n\n- 抽查单编号：`DOI-DUTY-REPLAY-20261211`\n- 原班号：`DUTY-REPLAY-20261211`（重试始终按此班号查回，不另开新班、不重复派单）\n- 抽样序号：第 101 个新班\n- 名册规模：64 个获准组（两座站各 32 组；每组 8 版授权登记）\n- 抽样策略：`balanced_match`，种子 `duty-replay-acceptance`；每班抽取 2 个不同有效组\n- 路线类型：split_stations（两站分头核对，预计往返 2 次）\n- 签发时间（UTC）：2026-12-11 01:06:38\n- 原班号重试次数：1；最近复核时间（UTC）：2026-12-11 01:06:38\n\n## 一、首发抽中的两个组（原名快照，永不顶替）\n\n| 槽位 | 光束站 | 课题组 | 授权版次 | 规程修订 | 当班复核 | 说明 |\n|---|---|---|---:|---:|---|---|\n| 1 | 一号站 `beam-duty-a` | 一号站授权组02 `team-duty-a-02` | r8 | r1 | **免查** | 签单后收到规程 policy-duty-a 的撤回晚到记录（撤回修订 2），该组失去本次上门核对资格，标为免查 |\n| 2 | 二号站 `beam-duty-b` | 二号站授权组05 `team-duty-b-05` | r8 | r1 | **免查** | 签单后收到规程 policy-duty-b 的撤回晚到记录（撤回修订 2），该组失去本次上门核对资格，标为免查 |\n\n## 二、上门路线与当班规程比较\n\n- 两组分属两座站：值班员分头前往两站，可在同一当班比较两站规程执行差别。\n- 同站两组合并为一次上门，核对授权原件、预约资格与现场执行记录；\n- 跨站两组由两名值班员分头出发，当班汇总两站对同一规程的执行差异。\n\n## 三、晚到规程撤回与原班号重试规则\n\n1. 抽查单签发后若才收到规程撤回的晚到记录，值班员在名册中按**原班号**重试；\n2. 系统查回同一张抽查单和首发时抽中的两个组，不新增单据、不重复派单；\n3. 复核失去资格的原组标记为**免查**，并记录 `eligibility_code` 与原因；\n4. 即使两组都免查，这一班仍保留首发的两个原名，**不另找人顶上**；\n5. 只有仍为 `due` 的原组需要继续上门核对。\n\n## 四、覆盖均衡验收\n\n名册不变的 3200 班按同一配对算法回放时，64 组每组入选 100 次（验收区间 60–140 次），不会出现 62 组从未轮到的名册前两名固定抽取问题。\n\n— 本单由值班抽查流程生成；命令入口见 `open-duty-inspection`、`retry-duty-inspection` 与 `inspect-duty-inspection`。\n\n## 五、本次免查结论\n\n- 一号站授权组02（`team-duty-a-02`，一号站）：免查；原因码 `regulation_withdrawn`；签单后收到规程 policy-duty-a 的撤回晚到记录（撤回修订 2），该组失去本次上门核对资格，标为免查\n- 二号站授权组05（`team-duty-b-05`，二号站）：免查；原因码 `regulation_withdrawn`；签单后收到规程 policy-duty-b 的撤回晚到记录（撤回修订 2），该组失去本次上门核对资格，标为免查\n\n**两组均已免查：本班留两个原名，不另抽替代组、不新增派单。**\n",
+  "draw_sequence": 101,
+  "due_count": 0,
+  "due_team_refs": [],
+  "exempt_count": 2,
+  "exempt_team_refs": [
+    "team-duty-a-02",
+    "team-duty-b-05"
+  ],
+  "groups": [
+    {
+      "authorization_revision": 8,
+      "eligibility_code": "regulation_withdrawn",
+      "eligibility_reason": "签单后收到规程 policy-duty-a 的撤回晚到记录（撤回修订 2），该组失去本次上门核对资格，标为免查",
+      "evaluated_at": "2026-12-11 01:06:38",
+      "id": 201,
+      "policy_ref": "policy-duty-a",
+      "policy_revision": 1,
+      "shift_no": "DUTY-REPLAY-20261211",
+      "slot": 0,
+      "station_code": "S1",
+      "station_name": "一号站",
+      "station_ref": "beam-duty-a",
+      "status": "exempt",
+      "status_text": "免查",
+      "team_name": "一号站授权组02",
+      "team_ref": "team-duty-a-02"
+    },
+    {
+      "authorization_revision": 8,
+      "eligibility_code": "regulation_withdrawn",
+      "eligibility_reason": "签单后收到规程 policy-duty-b 的撤回晚到记录（撤回修订 2），该组失去本次上门核对资格，标为免查",
+      "evaluated_at": "2026-12-11 01:06:38",
+      "id": 202,
+      "policy_ref": "policy-duty-b",
+      "policy_revision": 1,
+      "shift_no": "DUTY-REPLAY-20261211",
+      "slot": 1,
+      "station_code": "S2",
+      "station_name": "二号站",
+      "station_ref": "beam-duty-b",
+      "status": "exempt",
+      "status_text": "免查",
+      "team_name": "二号站授权组05",
+      "team_ref": "team-duty-b-05"
+    }
+  ],
+  "issued_at": "2026-12-11 01:06:38",
+  "issued_by": "operator",
+  "items": [
+    {
+      "authorization_revision": 8,
+      "eligibility_code": "regulation_withdrawn",
+      "eligibility_reason": "签单后收到规程 policy-duty-a 的撤回晚到记录（撤回修订 2），该组失去本次上门核对资格，标为免查",
+      "evaluated_at": "2026-12-11 01:06:38",
+      "id": 201,
+      "policy_ref": "policy-duty-a",
+      "policy_revision": 1,
+      "shift_no": "DUTY-REPLAY-20261211",
+      "slot": 0,
+      "station_code": "S1",
+      "station_name": "一号站",
+      "station_ref": "beam-duty-a",
+      "status": "exempt",
+      "status_text": "免查",
+      "team_name": "一号站授权组02",
+      "team_ref": "team-duty-a-02"
+    },
+    {
+      "authorization_revision": 8,
+      "eligibility_code": "regulation_withdrawn",
+      "eligibility_reason": "签单后收到规程 policy-duty-b 的撤回晚到记录（撤回修订 2），该组失去本次上门核对资格，标为免查",
+      "evaluated_at": "2026-12-11 01:06:38",
+      "id": 202,
+      "policy_ref": "policy-duty-b",
+      "policy_revision": 1,
+      "shift_no": "DUTY-REPLAY-20261211",
+      "slot": 1,
+      "station_code": "S2",
+      "station_name": "二号站",
+      "station_ref": "beam-duty-b",
+      "status": "exempt",
+      "status_text": "免查",
+      "team_name": "二号站授权组05",
+      "team_ref": "team-duty-b-05"
+    }
+  ],
+  "order_number": "DOI-DUTY-REPLAY-20261211",
+  "order_ref": "DOI-DUTY-REPLAY-20261211",
+  "pair_size": 2,
+  "refreshed_at": "2026-12-11 01:06:38",
+  "replayed": true,
+  "retry_count": 1,
+  "roster_size": 64,
+  "route": {
+    "kind": "split_stations",
+    "operation_note": "两组分属两座站：值班员分头前往两站，可在同一当班比较两站规程执行差别。",
+    "same_station": false,
+    "station_refs": [
+      "beam-duty-a",
+      "beam-duty-b"
+    ],
+    "stations": [
+      {
+        "station_code": "S1",
+        "station_name": "一号站",
+        "station_ref": "beam-duty-a"
+      },
+      {
+        "station_code": "S2",
+        "station_name": "二号站",
+        "station_ref": "beam-duty-b"
+      }
+    ],
+    "trip_count": 2
+  },
+  "same_station": false,
+  "sampler": {
+    "seed": "duty-replay-acceptance",
+    "strategy": "balanced_match"
+  },
+  "selected_team_refs": [
+    "team-duty-a-02",
+    "team-duty-b-05"
+  ],
+  "shift_id": "DUTY-REPLAY-20261211",
+  "shift_no": "DUTY-REPLAY-20261211",
+  "station_refs": [
+    "beam-duty-a",
+    "beam-duty-b"
+  ],
+  "status": "all_exempt",
+  "status_text": "两组均免查"
+}
